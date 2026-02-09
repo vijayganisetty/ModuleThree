@@ -2,7 +2,6 @@ package com.practice.spring.ModuleThree.controller;
 
 import com.practice.spring.ModuleThree.entity.ProductEntity;
 import com.practice.spring.ModuleThree.repository.ProductRepository;
-import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
