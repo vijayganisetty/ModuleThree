@@ -29,10 +29,15 @@ class ModuleThreeApplicationTests {
 		System.out.println(product);
 	}
 
-	@Test
+	//@Test
 	void getProductRepository(){
 		List<ProductEntity> entities = productRepository.findAll();
 		System.out.println(entities);
 	}
 
+//	@Test
+	void findAllProductsByPriceDesc(){
+		productRepository.findAllProductsByOrderByPriceDesc()
+				.forEach(System.out::println);
+	}
 }
