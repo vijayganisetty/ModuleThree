@@ -5,14 +5,14 @@ import com.practice.spring.ModuleThree.type.BloodGroupType;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
-import lombok.ToString;
 import org.hibernate.annotations.CreationTimestamp;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.HashSet;
+import java.util.Set;
 
 @Entity
-@ToString
 @Getter
 @Setter
 public class Patient {
@@ -32,4 +32,11 @@ public class Patient {
 
     @Enumerated(value = EnumType.STRING)
     private BloodGroupType bloodGroupType;
+
+    @OneToOne
+    @JoinColumn(name = "insurance_id")
+    private Insurance insurance;
+
+    @OneToMany(mappedBy = "patient")  // inverse side
+    private Set<Appointment> appointment = new HashSet<>();
 }
