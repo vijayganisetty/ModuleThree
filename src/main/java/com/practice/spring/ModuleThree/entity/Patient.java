@@ -33,7 +33,7 @@ public class Patient {
     @Enumerated(value = EnumType.STRING)
     private BloodGroupType bloodGroupType;
 
-    @OneToOne(cascade = CascadeType.ALL)
+    @OneToOne(cascade = CascadeType.ALL, orphanRemoval = true)
     @JoinColumn(name = "insurance_id")
     private Insurance insurance;
 

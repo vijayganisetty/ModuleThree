@@ -27,11 +27,18 @@ public class InsuranceService {
     }
 
     @Transactional
-    public void deleteInsuranceWhenPatientDeleted(Long patientId){
+    public void updateInsuranceOfPatient(Insurance insurance, Long patientId){
 
-        patientRepository.findById(patientId).orElseThrow(
-                () -> new RuntimeException("patient Id not found")
-        );
-        patientRepository.deleteById(patientId);
+        Patient patient = patientRepository.findById(patientId).orElseThrow(
+                () -> new RuntimeException("Patient ID not found"));
+        patient.setInsurance(insurance);
+        insurance.setPatient(patient);
+    }
+
+    @Transactional
+    public void removeInsuranceOfPatient(Long patientId){
+        Patient patient = patientRepository.findById(patientId).orElseThrow(
+                () -> new RuntimeException("Patient ID not found"));
+        patient.setInsurance(null);
     }
 }
